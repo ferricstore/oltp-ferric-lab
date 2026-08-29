@@ -53,3 +53,4 @@ provenance = "github-attestations"
 [[tools.rust]]
 version = "1.94.0"
 backend = "core:rust"
+options = { components = "clippy,llvm-tools-preview,rustfmt", profile = "minimal" }
