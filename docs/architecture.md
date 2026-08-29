@@ -42,7 +42,10 @@ CLI, or a benchmark implementation.
 | Future `adapters/*` | Translate common ports to one substrate or engine | Redefine commands, outcomes, or the primary measurement unit |
 | Future `runner` | Setup, scheduling, collection, validation, and manifests | Candidate-specific semantics |
 | Future `elixir/` | Gateway/control-plane probes and public boundary measurements | Commit or terminal-outcome authority |
-| `docs/` | Architecture, test and benchmark rules, and durable lab decisions | Raw private evidence |
+| `experiments/` | One preregistered question, protocol, and acceptance rule per directory | Raw runs or retrospective success criteria |
+| `docs/designs/` | Living descriptions of the intended system | Decision history or measured claims |
+| `docs/decisions/` | Append-only rationale for consequential choices | A second living design or raw evidence |
+| `docs/results/` | Reviewed, public-safe result summaries tied to a revision and protocol | Raw machine output or unsupported extrapolation |
 
 ## Testability boundary
 
@@ -64,3 +67,8 @@ Architecture decisions go in `docs/decisions/NNNN-short-title.md`. A decision
 record states context, options, choice, consequences, and a falsification or
 replacement trigger. Experimental choices remain revisable; code existence
 does not make them accepted product decisions.
+
+The complete record flow is defined in the [laboratory repository and evidence
+design](designs/0001-laboratory-repository-and-evidence-flow.md). A question is
+specified in `experiments/` before a scored run. Raw output remains outside Git;
+only a reviewed result in `docs/results/` may influence a decision.

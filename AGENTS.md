@@ -44,9 +44,19 @@ dumping grounds named `common`, `misc`, `helpers`, or `utils`; name modules for
 the capability they own.
 
 When a change adds a component, moves responsibility, changes dependency
-direction, or alters a data/control flow, update `docs/architecture.md` in the
-same change. Record consequential or hard-to-reverse choices as a short ADR in
-`docs/decisions/`. Do not let code become the only architecture description.
+direction, or alters a data/control flow, update `docs/architecture.md` and the
+relevant living design in `docs/designs/` in the same change. Record
+consequential or hard-to-reverse choices as a short ADR in `docs/decisions/`.
+Do not let code become the only architecture description.
+
+Keep four records distinct:
+
+- `docs/designs/` describes the current intended system and may evolve.
+- `docs/decisions/` records why a consequential choice was made and is
+  superseded rather than silently rewritten.
+- `experiments/` preregisters one answerable question and its protocol.
+- `docs/results/` contains reviewed, immutable, public-safe conclusions linked
+  to the exact experiment and revision. Raw output never belongs there.
 
 ## Functional core, imperative shell
 

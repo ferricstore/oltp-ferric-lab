@@ -51,6 +51,12 @@ See the repository [architecture](docs/architecture.md), [testing
 strategy](docs/testing.md), and [benchmark strategy](docs/benchmarks.md) before
 adding an adapter or experiment.
 
+Use the [documentation map](docs/README.md) to find living designs, accepted
+decisions, experiment protocols, and reviewed results. The first completed
+protocol is [EXP-0001: bootstrap
+validation](experiments/0001-bootstrap-validation/README.md); its reviewed
+outcome is [R-0001](docs/results/2026-08-29-bootstrap-validation.md).
+
 ## License
 
 No software license has been selected yet.
