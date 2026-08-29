@@ -1,0 +1,24 @@
+[profile.default]
+fail-fast = false
+retries = 0
+slow-timeout = { period = "30s", terminate-after = 2 }
+
+[profile.ci]
+fail-fast = false
+retries = 0
+slow-timeout = { period = "30s", terminate-after = 2 }
+
+[test-groups.simulation]
+max-threads = 4
+
+[[profile.default.overrides]]
+filter = "package(oltp-lab-cluster-sim)"
+test-group = "simulation"
+threads-required = 2
+slow-timeout = { period = "60s", terminate-after = 2 }
+
+[[profile.ci.overrides]]
+filter = "package(oltp-lab-cluster-sim)"
+test-group = "simulation"
+threads-required = 2
+slow-timeout = { period = "60s", terminate-after = 2 }

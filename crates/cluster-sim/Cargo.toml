@@ -1,0 +1,10 @@
+[package]
+name = "oltp-lab-cluster-sim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+turmoil.workspace = true
