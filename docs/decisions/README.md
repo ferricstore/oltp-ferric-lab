@@ -15,4 +15,4 @@ accepted ADR when the choice changes; add a new ADR that supersedes it.
 | [0001: Testing and benchmark stack](0001-testing-and-benchmark-stack.md) | Accepted, revisable | Laboratory tools and evidence lanes |
 | [0002: Repository and evidence topology](0002-repository-and-evidence-topology.md) | Accepted, revisable | Laboratory records and evidence lifecycle |
 | [0003: Performance winner policy](0003-performance-winner-policy.md) | Accepted, revisable | Local candidate qualification and selection |
-| [0004: Reference-model semantics](0004-reference-model-semantics.md) | Proposed for EXP-0002 | Canonical object and point-transaction behavior |
+| [0004: Reference-model semantics](0004-reference-model-semantics.md) | Accepted for point semantics | Canonical object and point-transaction behavior |

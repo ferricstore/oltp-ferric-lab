@@ -1,6 +1,6 @@
 # ADR 0004: Reference-model semantics
 
-Status: proposed; acceptance depends on EXP-0002.
+Status: accepted for canonical point semantics by R-0002.
 
 ## Context
 
@@ -22,7 +22,7 @@ independent writes into conflicts and would distort scalability experiments.
 Per-object validation preserves independent concurrency while keeping the
 reference model deterministic.
 
-## Proposed decision
+## Decision
 
 - Use stable non-zero 128-bit object and transaction identifiers.
 - Treat payload bytes as opaque and references as a deterministic named map.
@@ -56,6 +56,12 @@ Accept this ADR when EXP-0002 passes black-box examples and generated histories
 for deterministic roots, atomicity, graph integrity, same-object conflict,
 read/write dependency conflict, and independent-write progress. Otherwise keep
 it proposed and record the counterexample.
+
+EXP-0002 satisfied this rule at revision
+`48e06eba0150c1712bb79041f198a57182edb1f6`; see
+[R-0002](../results/2026-08-30-canonical-model-semantics.md). Acceptance does
+not extend to the explicitly excluded range, retry, persistence, recovery, or
+distributed semantics.
 
 ## Replacement trigger
 

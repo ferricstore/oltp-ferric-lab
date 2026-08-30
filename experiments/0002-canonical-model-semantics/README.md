@@ -1,6 +1,6 @@
 # EXP-0002: Canonical model semantics
 
-- Status: active
+- Status: complete
 - Protocol version: 1
 - Protocol frozen: 2026-08-30
 - Evidence class: local correctness
@@ -82,4 +82,5 @@ planning over several state sizes; its numbers are discarded.
 
 ## Result
 
-Pending implementation and review.
+[R-0002](../../docs/results/2026-08-30-canonical-model-semantics.md) records a
+local correctness pass and the exact claims that remain outside this model.

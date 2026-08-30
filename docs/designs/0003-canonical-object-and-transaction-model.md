@@ -1,6 +1,6 @@
 # Design 0003: Canonical object and transaction model
 
-- Status: proposed; under test in EXP-0002
+- Status: active reference model; validated by EXP-0002
 - Scope: pure reference semantics for point-addressed object transactions
 - Last reviewed: 2026-08-30
 

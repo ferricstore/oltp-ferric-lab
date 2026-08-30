@@ -42,4 +42,4 @@ why and must use a new result ID.
 | ID | Question | Status | Reviewed result |
 | --- | --- | --- | --- |
 | [EXP-0001](0001-bootstrap-validation/README.md) | Can the pinned lab bootstrap pass locally and on a clean host? | Complete | [R-0001](../docs/results/2026-08-29-bootstrap-validation.md) |
-| [EXP-0002](0002-canonical-model-semantics/README.md) | Can one pure model define deterministic object-graph transaction semantics? | Active | Pending |
+| [EXP-0002](0002-canonical-model-semantics/README.md) | Can one pure model define deterministic object-graph transaction semantics? | Complete | [R-0002](../docs/results/2026-08-30-canonical-model-semantics.md) |
