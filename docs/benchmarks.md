@@ -137,10 +137,15 @@ mise run bench:smoke
 
 # Full Criterion microbenchmark suite.
 mise run bench
+
+# Canonical-model mechanism smoke only; never publish its numbers.
+mise run bench:canonical:smoke
 ```
 
 The initial `validate_summary` benchmark proves the benchmark toolchain and
-output path. It is not a product-performance claim.
+output path. Canonical-model mechanism benchmarks cover snapshot validation and
+single-update commit planning over multiple state sizes. Neither smoke lane is
+a product-performance claim.
 
 ## Adding a microbenchmark
 

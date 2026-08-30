@@ -56,6 +56,11 @@ Applying a writing commit returns a new value and increments the revision once,
 regardless of how many objects change. A read-only commit leaves the revision
 unchanged.
 
+The state root is derived eagerly when a new immutable state is constructed and
+stored privately with that value. Snapshot identity checks are therefore
+constant with database size and cannot mutate or invalidate the cache. No
+public constructor can pair object data with an unrelated root.
+
 The reference implementation may clone maps because it is an oracle. Physical
 candidates must preserve the same behavior without copying the full database.
 

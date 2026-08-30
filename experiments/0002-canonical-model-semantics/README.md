@@ -76,7 +76,9 @@ Every generated failure must shrink to a replayable case retained by Proptest.
   choosing an explicitly out-of-scope product contract.
 
 No performance result is produced by this experiment. Microbenchmarks may be
-added only as non-scored instrumentation for later hypotheses.
+added only as non-scored instrumentation for later hypotheses. The initial
+mechanism smoke covers snapshot validation plus staging and single-update commit
+planning over several state sizes; its numbers are discarded.
 
 ## Result
 

@@ -1,6 +1,8 @@
+use std::collections::BTreeMap;
+
 use blake3::Hasher;
 
-use crate::{DatabaseState, ObjectRecord};
+use crate::{ObjectId, ObjectRecord, StateRevision};
 
 const ROOT_DOMAIN: &[u8] = b"ferricstore.oltp-lab.canonical-state.v1\0";
 const OBJECT_DOMAIN: &[u8] = b"ferricstore.oltp-lab.object.v1\0";
@@ -49,12 +51,15 @@ fn hash_record(record: &ObjectRecord) -> blake3::Hash {
     hasher.finalize()
 }
 
-pub(crate) fn calculate(state: &DatabaseState) -> StateRoot {
+pub(crate) fn calculate(
+    revision: StateRevision,
+    objects: &BTreeMap<ObjectId, ObjectRecord>,
+) -> StateRoot {
     let mut hasher = Hasher::new();
     hasher.update(ROOT_DOMAIN);
-    hasher.update(&state.revision().get().to_be_bytes());
+    hasher.update(&revision.get().to_be_bytes());
 
-    for (id, record) in state.objects() {
+    for (id, record) in objects {
         hasher.update(&id.get().to_be_bytes());
         hasher.update(hash_record(record).as_bytes());
     }

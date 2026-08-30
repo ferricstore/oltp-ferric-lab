@@ -21,11 +21,18 @@ impl StateRevision {
     }
 }
 
-#[derive(Clone, Debug, Default, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 /// Immutable canonical object database state.
 pub struct DatabaseState {
     pub(crate) revision: StateRevision,
     pub(crate) objects: BTreeMap<ObjectId, ObjectRecord>,
+    state_root: StateRoot,
+}
+
+impl Default for DatabaseState {
+    fn default() -> Self {
+        Self::from_parts(StateRevision::default(), BTreeMap::new())
+    }
 }
 
 impl DatabaseState {
@@ -39,7 +46,12 @@ impl DatabaseState {
         revision: StateRevision,
         objects: BTreeMap<ObjectId, ObjectRecord>,
     ) -> Self {
-        Self { revision, objects }
+        let state_root = state_root::calculate(revision, &objects);
+        Self {
+            revision,
+            objects,
+            state_root,
+        }
     }
 
     /// Returns the state revision.
@@ -60,9 +72,9 @@ impl DatabaseState {
         &self.objects
     }
 
-    /// Computes the deterministic root of revision, versions, and object data.
+    /// Returns the eagerly derived root of revision, versions, and object data.
     #[must_use]
     pub fn state_root(&self) -> StateRoot {
-        state_root::calculate(self)
+        self.state_root
     }
 }

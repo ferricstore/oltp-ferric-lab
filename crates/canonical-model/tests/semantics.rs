@@ -52,6 +52,21 @@ fn seed_two_objects() -> (DatabaseState, ObjectId, ObjectId) {
     (commit(&state, &transaction), first, second)
 }
 
+fn seed_objects(object_count: u8) -> DatabaseState {
+    let state = DatabaseState::empty();
+    let transaction =
+        (0..object_count).fold(begin(&state, transaction_id(1)), |transaction, raw_id| {
+            put(
+                &state,
+                transaction,
+                object_id(u128::from(raw_id) + 1),
+                draft(vec![raw_id]),
+            )
+            .unwrap()
+        });
+    commit(&state, &transaction)
+}
+
 #[test]
 fn rejects_invalid_identity_and_name_values_at_construction() {
     assert_eq!(ObjectId::new(0), None);
@@ -122,6 +137,22 @@ fn creates_and_reads_a_typed_object() {
     assert_eq!(record.payload(), b"payload");
     assert_eq!(record.version().get(), 1);
     assert_ne!(committed.state_root(), state.state_root());
+}
+
+#[test]
+fn read_only_commit_keeps_state_and_receipt_matches_it() {
+    let (state, first, _) = seed_two_objects();
+    let transaction = begin(&state, transaction_id(2));
+    let (transaction, _) = observe(&state, transaction, first).unwrap();
+    let CommitDecision::Planned(plan) = plan_commit(&state, &transaction) else {
+        panic!("unchanged read set should plan")
+    };
+    let committed = apply_commit(&state, plan).unwrap();
+
+    assert_eq!(committed.state(), &state);
+    assert_eq!(committed.receipt().transaction_id(), transaction.id());
+    assert_eq!(committed.receipt().revision(), state.revision());
+    assert_eq!(committed.receipt().state_root(), state.state_root());
 }
 
 #[test]
@@ -421,5 +452,93 @@ proptest! {
                 prop_assert!(committed.object(*target).is_some());
             }
         }
+    }
+
+    #[test]
+    fn generated_conflict_sets_are_sorted_and_unique(size in 1_u8..24) {
+        let snapshot = seed_objects(size);
+        let mut stale = begin(&snapshot, transaction_id(2));
+        for raw_id in (0..size).rev() {
+            (stale, _) = observe(
+                &snapshot,
+                stale,
+                object_id(u128::from(raw_id) + 1),
+            )
+            .unwrap();
+        }
+
+        let writer = (0..size).fold(
+            begin(&snapshot, transaction_id(3)),
+            |transaction, raw_id| {
+                put(
+                    &snapshot,
+                    transaction,
+                    object_id(u128::from(raw_id) + 1),
+                    draft(vec![raw_id, 42]),
+                )
+                .unwrap()
+            },
+        );
+        let changed = commit(&snapshot, &writer);
+        let CommitDecision::Conflict(conflict) = plan_commit(&changed, &stale) else {
+            return Err(TestCaseError::fail("every observed object should conflict"));
+        };
+        let expected = (0..size)
+            .map(|raw_id| object_id(u128::from(raw_id) + 1))
+            .collect::<Vec<_>>();
+
+        prop_assert_eq!(conflict.object_ids(), expected.as_slice());
+    }
+
+    #[test]
+    fn writing_revisions_and_object_versions_increase_monotonically(
+        history in prop::collection::vec((0_u8..8, any::<u8>()), 1..48),
+    ) {
+        let mut state = DatabaseState::empty();
+        for (index, (raw_id, payload)) in history.into_iter().enumerate() {
+            let id = object_id(u128::from(raw_id) + 1);
+            let previous_revision = state.revision().get();
+            let previous_version = state.object(id).map(|record| record.version().get());
+            let transaction = begin(
+                &state,
+                transaction_id(u128::try_from(index).unwrap() + 1),
+            );
+            let transaction = put(&state, transaction, id, draft(vec![payload])).unwrap();
+            state = commit(&state, &transaction);
+
+            prop_assert_eq!(state.revision().get(), previous_revision + 1);
+            prop_assert_eq!(
+                state.object(id).unwrap().version().get(),
+                previous_version.map_or(1, |version| version + 1),
+            );
+        }
+    }
+
+    #[test]
+    fn generated_rejections_preserve_input_state_and_root(
+        source in 1_u16..1024,
+        target in 1024_u16..2048,
+        payload in prop::collection::vec(any::<u8>(), 0..64),
+    ) {
+        let state = DatabaseState::empty();
+        let source = object_id(u128::from(source));
+        let target = object_id(u128::from(target));
+        let before = state.clone();
+        let transaction = begin(&state, transaction_id(1));
+        let transaction = put(
+            &state,
+            transaction,
+            source,
+            draft_with_reference(payload, "missing", target),
+        )
+        .unwrap();
+
+        let rejected = matches!(
+            plan_commit(&state, &transaction),
+            CommitDecision::Rejected(Rejection::DanglingReference { .. })
+        );
+        prop_assert!(rejected);
+        prop_assert_eq!(state.state_root(), before.state_root());
+        prop_assert_eq!(state, before);
     }
 }
