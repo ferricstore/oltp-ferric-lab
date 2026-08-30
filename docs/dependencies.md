@@ -8,6 +8,7 @@ tooling dependency licenses; it is not a project-license decision.
 | Rust | 1.94.0 | Compiler and standard test harness | Apache-2.0 OR MIT components |
 | cargo-nextest | 0.9.143 | Test execution and grouping | Apache-2.0 OR MIT |
 | cargo-llvm-cov | 0.9.0 | Source coverage | Apache-2.0 OR MIT |
+| BLAKE3 | 1.8.7 | Deterministic canonical state-root hashing | CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception |
 | serde | 1.0.229 | Versioned public manifest values | Apache-2.0 OR MIT |
 | serde_json | 1.0.151 | JSON conformance fixtures | Apache-2.0 OR MIT |
 | proptest | 1.11.0 | Property/model tests and shrinking | Apache-2.0 OR MIT |
