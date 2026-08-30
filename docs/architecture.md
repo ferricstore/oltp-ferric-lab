@@ -36,7 +36,7 @@ CLI, or a benchmark implementation.
 | Boundary | Responsibility | Must not own |
 | --- | --- | --- |
 | `crates/experiment-contract` | Public-safe evidence labels, result summaries, and pure validation | Product semantics or candidate-specific metrics |
-| Future `crates/canonical-model` | Commands, object/reference semantics, state transitions, terminal outcomes, state roots | I/O, clocks, network, database clients, or orchestration |
+| `crates/canonical-model` | Object/reference values, immutable point transactions, commit plans, conflicts/rejections, and deterministic state roots | I/O, clocks, network, database clients, locks, async runtimes, or orchestration |
 | `crates/cluster-sim` | Deterministic multi-host test fixtures and failure schedules | A second production protocol implementation |
 | Future `crates/workload-*` | Generated and replayed logical operation schedules | Candidate tuning or hidden retries |
 | Future `adapters/*` | Translate common ports to one substrate or engine | Redefine commands, outcomes, or the primary measurement unit |
