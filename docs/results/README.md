@@ -39,3 +39,4 @@ not a performance win.
 | ID | Date | Experiment | Disposition | Evidence |
 | --- | --- | --- | --- | --- |
 | [R-0001](2026-08-29-bootstrap-validation.md) | 2026-08-29 | [EXP-0001](../../experiments/0001-bootstrap-validation/README.md) | Pass | Local correctness and deterministic simulated network |
+| [R-0002](2026-08-30-canonical-model-semantics.md) | 2026-08-30 | [EXP-0002](../../experiments/0002-canonical-model-semantics/README.md) | Pass | Local canonical point-transaction correctness |

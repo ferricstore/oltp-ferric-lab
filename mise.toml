@@ -36,9 +36,17 @@ depends = ["format", "lint", "test"]
 description = "Generate HTML coverage for all fast deterministic tests"
 run = "cargo llvm-cov nextest --workspace --all-features --html --output-dir target/llvm-cov"
 
-[tasks."bench:smoke"]
-description = "Compile benchmarks and run a short local smoke measurement"
+[tasks."bench:contract:smoke"]
+description = "Run a short experiment-contract benchmark smoke measurement"
 run = "cargo bench --workspace --bench validate_summary -- --warm-up-time 0.1 --measurement-time 0.2 --sample-size 10"
+
+[tasks."bench:canonical:smoke"]
+description = "Run short canonical-model mechanism smoke measurements"
+run = "cargo bench -p oltp-lab-canonical-model --bench canonical_mechanisms -- --warm-up-time 0.1 --measurement-time 0.2 --sample-size 10"
+
+[tasks."bench:smoke"]
+description = "Compile and smoke every benchmark lane without publishing numbers"
+depends = ["bench:contract:smoke", "bench:canonical:smoke"]
 
 [tasks.bench]
 description = "Run all statistical microbenchmarks"

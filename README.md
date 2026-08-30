@@ -25,12 +25,17 @@ architecture decisions.
 
 ## Planned experiment areas
 
-- Canonical command model and deterministic state-root validation
+- Canonical object/point-transaction model and deterministic state-root validation
 - Same-SDK mature-substrate adapters
 - Native physical-storage candidates
 - Concurrent-write, crash, replay, and corruption testing
 - Rust data-plane and Elixir gateway measurements
 - Multi-process single-host cluster and network-fault experiments
+
+The canonical model is being defined test-first in
+[`crates/canonical-model`](crates/canonical-model) under
+[EXP-0002](experiments/0002-canonical-model-semantics/README.md). It is a pure
+conformance oracle, not the optimized physical engine.
 
 ## Development
 
