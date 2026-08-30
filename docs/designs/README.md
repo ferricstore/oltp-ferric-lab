@@ -21,3 +21,4 @@ accepted consequential choice must also have an ADR in `../decisions/`.
 
 - [0001: Laboratory repository and evidence flow](0001-laboratory-repository-and-evidence-flow.md)
 - [0002: Performance evaluation and winner selection](0002-performance-evaluation-and-winner-selection.md)
+- [0003: Canonical object and transaction model](0003-canonical-object-and-transaction-model.md)
