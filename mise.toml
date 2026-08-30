@@ -1,0 +1,45 @@
+min_version = "2026.5.10"
+
+[tools]
+rust = { version = "1.94.0", profile = "minimal", components = ["clippy", "llvm-tools-preview", "rustfmt"] }
+"cargo:cargo-nextest" = "0.9.143"
+"github:taiki-e/cargo-llvm-cov" = "0.9.0"
+
+[env]
+RUST_BACKTRACE = "1"
+
+[tasks.format]
+description = "Check Rust formatting"
+run = "cargo fmt --all -- --check"
+
+[tasks.lint]
+description = "Run Clippy with warnings denied"
+run = "cargo clippy --workspace --all-targets --all-features -- -D warnings"
+
+[tasks."test:unit"]
+description = "Run pure, property, and contract tests"
+run = "cargo nextest run --workspace -E 'not package(oltp-lab-cluster-sim)'"
+
+[tasks."test:simulation"]
+description = "Run deterministic multi-node simulations"
+run = "cargo nextest run --workspace -E 'package(oltp-lab-cluster-sim)'"
+
+[tasks.test]
+description = "Run every fast deterministic test"
+depends = ["test:unit", "test:simulation"]
+
+[tasks.check]
+description = "Run the complete local and CI quality gate"
+depends = ["format", "lint", "test"]
+
+[tasks.coverage]
+description = "Generate HTML coverage for all fast deterministic tests"
+run = "cargo llvm-cov nextest --workspace --all-features --html --output-dir target/llvm-cov"
+
+[tasks."bench:smoke"]
+description = "Compile benchmarks and run a short local smoke measurement"
+run = "cargo bench --workspace --bench validate_summary -- --warm-up-time 0.1 --measurement-time 0.2 --sample-size 10"
+
+[tasks.bench]
+description = "Run all statistical microbenchmarks"
+run = "cargo bench --workspace"

@@ -11,8 +11,9 @@ _build/
 deps/
 .cover/
 
-# Raw or machine-local experiment material
-datasets/
-results/
-evidence/raw/
-experiments/**/runs/
+# Raw or machine-local experiment material. These root-anchored paths are not
+# the reviewed, public-safe summaries kept in docs/results/.
+/datasets/
+/results/
+/evidence/raw/
+/experiments/**/runs/

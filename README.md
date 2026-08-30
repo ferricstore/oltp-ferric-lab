@@ -32,6 +32,31 @@ architecture decisions.
 - Rust data-plane and Elixir gateway measurements
 - Multi-process single-host cluster and network-fault experiments
 
+## Development
+
+The repository uses [mise](https://mise.jdx.dev/) to pin the Rust toolchain,
+test runner, and coverage tool.
+
+```bash
+mise install
+mise run check
+mise run bench:smoke
+```
+
+`mise run check` runs formatting, Clippy, pure/property tests, and deterministic
+three-host network simulation. Benchmark smoke numbers are never publishable;
+they only verify the benchmark toolchain.
+
+See the repository [architecture](docs/architecture.md), [testing
+strategy](docs/testing.md), and [benchmark strategy](docs/benchmarks.md) before
+adding an adapter or experiment.
+
+Use the [documentation map](docs/README.md) to find living designs, accepted
+decisions, experiment protocols, and reviewed results. The first completed
+protocol is [EXP-0001: bootstrap
+validation](experiments/0001-bootstrap-validation/README.md); its reviewed
+outcome is [R-0001](docs/results/2026-08-29-bootstrap-validation.md).
+
 ## License
 
 No software license has been selected yet.
