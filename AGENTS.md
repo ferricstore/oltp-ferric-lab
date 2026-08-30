@@ -134,6 +134,12 @@ diagnostics are additional fields, never replacements for the common boundary.
 - Label single-host, Docker, simulated-fault, and external evidence separately.
 - Never turn a local result into a production, multi-machine, or durability
   claim.
+- Call a candidate a performance winner only under the qualification and
+  statistical rules in `docs/benchmarks.md`. A correctness pass is not a
+  performance win, and a local winner is not a global or production winner.
+- Do not collapse throughput, tail latency, CPU, memory, I/O amplification,
+  storage footprint, recovery, and maintenance debt into one score that can
+  hide a critical regression.
 
 Every scored run must emit a manifest containing source revisions, dependency
 locks, build profile, host/runtime details, exact configuration, command,

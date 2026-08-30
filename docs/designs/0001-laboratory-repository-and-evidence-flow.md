@@ -113,6 +113,7 @@ external evidence store.
 | --- | --- | --- |
 | [ADR 0001](../decisions/0001-testing-and-benchmark-stack.md) | Laboratory testing and benchmark tools | Establishes deterministic test and separate benchmark lanes |
 | [ADR 0002](../decisions/0002-repository-and-evidence-topology.md) | Repository records and evidence lifecycle | Establishes the layout and immutable reviewed-result flow |
+| [ADR 0003](../decisions/0003-performance-winner-policy.md) | Local performance selection | Establishes hard gates and meaningful winner thresholds |
 
 ## Open questions
 

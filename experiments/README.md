@@ -18,6 +18,21 @@ between experiment directories.
 9. Pass, fail, invalid, and inconclusive rules fixed before execution.
 10. Raw-output retention location and public reviewed-result link.
 
+For a scored performance experiment, also declare:
+
+- capacity-at-fixed-service, latency-at-fixed-load, or
+  efficiency-at-fixed-service as the single primary comparison mode;
+- the strongest qualified baseline and its tuning budget;
+- latency, error, durability, steady-state, and resource envelopes;
+- the practical win margin and confidence rule;
+- the canonical workload matrix and required non-regression limit; and
+- the exact winner, non-winner, disqualified, inconclusive, and invalid rules.
+
+Use the [performance experiment template](PERFORMANCE_TEMPLATE.md). Unless the
+protocol justifies stricter or different thresholds before execution, the
+default qualification and 15%/10% winner policy in
+`../docs/benchmarks.md` applies.
+
 Use `NNNN-short-title/README.md`. Machine-generated runs go beneath `runs/`
 and remain ignored. A protocol amendment made after any scored run must state
 why and must use a new result ID.

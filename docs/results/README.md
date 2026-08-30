@@ -14,6 +14,8 @@ A failure or inconclusive result is as important as a pass.
   operations were scheduled;
 - observations without unsupported causal language;
 - disposition: pass, fail, invalid, or inconclusive;
+- for performance results, separate correctness disposition from performance
+  verdict and name the best qualified baseline;
 - claims supported and explicitly not supported;
 - impact on a design or decision; and
 - exact reproduction commands or the retained manifest location.
@@ -25,6 +27,12 @@ into a summary.
 
 Reviewed results are historical records. Correct an error with a new result
 that declares which earlier result it supersedes.
+
+A performance summary must use the
+[performance result template](PERFORMANCE_RESULT_TEMPLATE.md). It may call a
+candidate a **qualified local winner** only when every hard gate and the
+preregistered practical/statistical win rule pass. A correctness pass alone is
+not a performance win.
 
 ## Result index
 
